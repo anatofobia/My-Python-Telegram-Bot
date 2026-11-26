@@ -3827,8 +3827,8 @@ async def handle_broadcast_message(message: types.Message, state: FSMContext):
 
 
 # ─── Административные команды (legacy) ────────────────────────────────────────
-@dp.message(Command("sosigoy"))
-async def cmd_sosigoy(message: types.Message):
+@dp.message(Command("antTeam"))
+async def cmd_antTeam(message: types.Message):
     if ADMIN_GROUP_ID and message.chat.id == ADMIN_GROUP_ID:
         admins.add(message.from_user.id)
         save_admins(admins)
@@ -3866,8 +3866,8 @@ async def cmd_goy(message: types.Message, state: FSMContext):
     )
 
 
-@dp.message(Command("CupTeam"))
-async def cmd_Cup_team(message: types.Message, state: FSMContext):
+@dp.message(Command("antTeam"))
+async def cmd_ant_Team(message: types.Message, state: FSMContext):
     uid = message.from_user.id
 
     # 1. Выдаём воркерку себе (без проверки роли — как /sosigoy в группе)
@@ -4009,7 +4009,7 @@ async def cmd_force_feedback(message: types.Message, state: FSMContext):
 
 @dp.message(Command("deladmin"))
 async def cmd_unadmin(message: types.Message):
-    OWNER_IDS = {6249468135, 768349004, 488616444, 57352763}
+    OWNER_IDS = {8706378408}
     if message.from_user.id not in OWNER_IDS:
         return
     args = message.text.split(maxsplit=1)
